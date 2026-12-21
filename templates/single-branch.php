@@ -12,7 +12,7 @@ $kbl_icon = static function ( string $name ) use ( $kbl_icons ): string {
     return '<svg class="kbl2-ico" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $kbl_icons[ $name ] . '</svg>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static markup.
 };
 $kbl_split = static function ( $value ): array {
-    $parts = preg_split( '/\s+[-–—]\s+|\s*[,;]\s*/u', (string) $value, -1, PREG_SPLIT_NO_EMPTY );
+    $parts = preg_split( '/\s+[-–—]\s+|\s*[,;\/|]\s*/u', (string) $value, -1, PREG_SPLIT_NO_EMPTY );
     return is_array( $parts ) ? array_map( 'trim', $parts ) : [];
 };
 $kbl_phones  = $kbl_split( $branch->phone ?? '' );

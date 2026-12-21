@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.9.0
+
+- **New:** Visitor view switcher (Table, Cards, List, Accordion), remembered per page. `view_switcher` / `views` shortcode attributes, a Settings option and a Display Builder option.
+- **New:** Tinted small icons in the group color, optional `icon_color` setting and shortcode attribute.
+- **New:** "No map location" label and location filter on the Branches screen.
+- **Fix:** Single focus ring on search and filter boxes.
+- **Fix:** Phone numbers separated by "/" get separate call links.
+- **Fix:** Branch name size shows in the Display Builder preview.
+- **Maintenance:** Code quality and accessibility fixes merged from GitHub.
+
 ## 2.8.0
 
 - **Fix:** Selections made on several admin pages are kept and used in full by Create Display Code.

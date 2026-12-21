@@ -91,6 +91,8 @@ class Branch_Locator_Shortcode {
             'website_color'    => $color( 'kashida_branch_locator_btn_website_color' ),
             'font_size'        => absint( get_option( 'kashida_branch_locator_font_size', 0 ) ),
             'title_size'       => absint( get_option( 'kashida_branch_locator_title_size', 0 ) ),
+            'icon_color'       => $color( 'kashida_branch_locator_btn_icon_color' ),
+            'view_switcher'    => '1' === (string) get_option( 'kashida_branch_locator_view_switcher', '0' ),
         ];
     }
 
@@ -191,7 +193,7 @@ class Branch_Locator_Shortcode {
             'per_page' => 15, 'layout' => 'table', 'orderby' => 'name', 'order' => 'ASC',
             'show_name' => 'true', 'show_city' => 'true', 'show_address' => 'true', 'show_phone' => 'true',
             'show_group' => 'false', 'show_call' => 'true', 'show_directions' => 'true',
-            'height' => 520, 'zoom' => 6, 'columns' => 3, 'group_cards' => 'false', 'theme_colors' => '', 'width' => '', 'details_color' => '', 'call_color' => '', 'directions_color' => '', 'website_color' => '', 'font_size' => '', 'title_size' => '',
+            'height' => 520, 'zoom' => 6, 'columns' => 3, 'group_cards' => 'false', 'theme_colors' => '', 'width' => '', 'details_color' => '', 'call_color' => '', 'directions_color' => '', 'website_color' => '', 'font_size' => '', 'title_size' => '', 'icon_color' => '', 'view_switcher' => '', 'views' => '',
         ], $atts, 'kashida_branch_locator' );
 
         $kbl_opts = $this->appearance_options();
@@ -212,6 +214,11 @@ class Branch_Locator_Shortcode {
             if ( '' !== $atts[ $kbl_name . '_color' ] ) {
                 $kbl_extra .= '--kbl2-btn-' . $kbl_var . ':' . $atts[ $kbl_name . '_color' ] . ';--kbl2-btn-' . $kbl_var . '-text:' . $this->hex_contrast( $atts[ $kbl_name . '_color' ] ) . ';';
             }
+        }
+        $kbl_icon_c = sanitize_hex_color( (string) $atts['icon_color'] );
+        $kbl_icon_c = is_string( $kbl_icon_c ) && '' !== $kbl_icon_c ? $kbl_icon_c : $kbl_opts['icon_color'];
+        if ( '' !== $kbl_icon_c ) {
+            $kbl_extra .= '--kbl2-icon:' . $kbl_icon_c . ';';
         }
         $kbl_call_c = '' !== $atts['call_color'] ? $atts['call_color'] : '#147d64';
         $kbl_web_c  = '' !== $atts['website_color'] ? $atts['website_color'] : '#a64f2b';
@@ -310,6 +317,11 @@ class Branch_Locator_Shortcode {
             'map_preview' => $kbl_is_arabic ? 'معاينة الخريطة' : __( 'Map preview', 'kashida-branch-locator' ),
             'clear_search' => $kbl_is_arabic ? 'مسح البحث' : __( 'Clear search', 'kashida-branch-locator' ),
             'reset_filters' => $kbl_is_arabic ? 'إعادة ضبط' : __( 'Reset', 'kashida-branch-locator' ),
+            'view_as' => $kbl_is_arabic ? 'طريقة العرض' : __( 'View as', 'kashida-branch-locator' ),
+            'view_table' => $kbl_is_arabic ? 'جدول' : __( 'Table', 'kashida-branch-locator' ),
+            'view_cards' => $kbl_is_arabic ? 'بطاقات' : __( 'Cards', 'kashida-branch-locator' ),
+            'view_list' => $kbl_is_arabic ? 'قائمة' : __( 'List', 'kashida-branch-locator' ),
+            'view_accordion' => $kbl_is_arabic ? 'أكورديون' : __( 'Accordion', 'kashida-branch-locator' ),
             /* translators: %1$d: number of visible results; %2$d: total number of results. */
             'results_count' => $kbl_is_arabic ? 'عرض %1$d من أصل %2$d نتيجة.' : __( 'Showing %1$d of %2$d results.', 'kashida-branch-locator' ),
             'page' => $kbl_is_arabic ? 'الصفحة' : __( 'Page', 'kashida-branch-locator' ),
@@ -351,6 +363,8 @@ class Branch_Locator_Shortcode {
             'show_directions' => filter_var( $atts['show_directions'], FILTER_VALIDATE_BOOLEAN ),
             'columns' => max( 1, min( 6, (int) $atts['columns'] ) ),
             'group_cards' => filter_var( $atts['group_cards'], FILTER_VALIDATE_BOOLEAN ),
+            'view_switcher' => '' === trim( (string) $atts['view_switcher'] ) ? (bool) $kbl_opts['view_switcher'] : filter_var( $atts['view_switcher'], FILTER_VALIDATE_BOOLEAN ),
+            'views' => array_values( array_intersect( array_map( 'trim', explode( ',', strtolower( (string) $atts['views'] ) ) ), [ 'table', 'cards', 'list', 'accordion' ] ) ),
             'call_color' => sanitize_hex_color( (string) $atts['call_color'] ) ?: '#147d64',
             'directions_color' => sanitize_hex_color( (string) $atts['directions_color'] ) ?: '#1769e8',
             'website_color' => sanitize_hex_color( (string) $atts['website_color'] ) ?: '#a64f2b',

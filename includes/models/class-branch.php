@@ -27,6 +27,7 @@ class Branch {
             'group_slugs'  => [],
             'branch_slug'  => '',
             'branch_slugs' => [],
+            'location'     => '',
             'per_page'     => 15,
             'page'         => 1,
             'orderby'      => 'name',
@@ -51,6 +52,7 @@ class Branch {
         };
         $group_set  = $to_set( $args['group_slugs'] );
         $branch_set = $to_set( $args['branch_slugs'] );
+        $location   = 'missing' === $args['location'] ? 'missing' : '';
 
 
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom branch table has no equivalent WordPress API.
@@ -64,8 +66,9 @@ class Branch {
                 AND ( %s = '' OR g.slug = %s )
                 AND ( %s = '' OR FIND_IN_SET( g.slug, %s ) > 0 )
                 AND ( %s = '' OR b.slug = %s )
-                AND ( %s = '' OR FIND_IN_SET( b.slug, %s ) > 0 )",
-                $like, $like, $like, $like, $like, $city, $city, $group_id, $group_id, $group_slug, $group_slug, $group_set, $group_set, $branch_slug, $branch_slug, $branch_set, $branch_set
+                AND ( %s = '' OR FIND_IN_SET( b.slug, %s ) > 0 )
+                AND ( %s = '' OR b.latitude IS NULL OR b.longitude IS NULL OR ( b.latitude = 0 AND b.longitude = 0 ) )",
+                $like, $like, $like, $like, $like, $city, $city, $group_id, $group_id, $group_slug, $group_slug, $group_set, $group_set, $branch_slug, $branch_slug, $branch_set, $branch_set, $location
             )
         );
 
@@ -88,11 +91,12 @@ class Branch {
                 AND ( %s = '' OR FIND_IN_SET( g.slug, %s ) > 0 )
                 AND ( %s = '' OR b.slug = %s )
                 AND ( %s = '' OR FIND_IN_SET( b.slug, %s ) > 0 )
+                AND ( %s = '' OR b.latitude IS NULL OR b.longitude IS NULL OR ( b.latitude = 0 AND b.longitude = 0 ) )
                 ORDER BY
                     CASE WHEN %s = 'ASC' THEN ( CASE %s WHEN 'city' THEN b.city WHEN 'created_at' THEN b.created_at ELSE b.name END ) END ASC,
                     CASE WHEN %s = 'DESC' THEN ( CASE %s WHEN 'city' THEN b.city WHEN 'created_at' THEN b.created_at ELSE b.name END ) END DESC
                 LIMIT %d OFFSET %d",
-                $like, $like, $like, $like, $like, $city, $city, $group_id, $group_id, $group_slug, $group_slug, $group_set, $group_set, $branch_slug, $branch_slug, $branch_set, $branch_set,
+                $like, $like, $like, $like, $like, $city, $city, $group_id, $group_id, $group_slug, $group_slug, $group_set, $group_set, $branch_slug, $branch_slug, $branch_set, $branch_set, $location,
                 $order, $orderby, $order, $orderby, $per, $offset
             )
         );

@@ -9,7 +9,7 @@ function splitPhoneNumbers(v){
   var input=String(v==null?'':v), parts=[], current='';
   for(var i=0;i<input.length;i++){
     var ch=input.charAt(i), prev=i>0?input.charAt(i-1):'', next=i+1<input.length?input.charAt(i+1):'';
-    var separator=ch===',' || ch===';';
+    var separator=ch===',' || ch===';' || ch==='/' || ch==='|';
     if((ch==='-' || ch==='–' || ch==='—') && prev && next && /\s/.test(prev) && /\s/.test(next)){
       separator=true;
     }
@@ -71,16 +71,29 @@ function formatCount(shown,total){
   return s.replace('%1$d',shown).replace('%2$d',total);
 }
 function hasActiveControls(c){ return !!(c.searchValue||c.cityValue||c.groupValue||(c.sortKey&&c.sortKey!=='name')||(c.sortOrder&&c.sortOrder!=='ASC')); }
-var ICONS={"pin": "<path d=\"M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z\"/><circle cx=\"12\" cy=\"10\" r=\"2.6\"/>", "phone": "<path d=\"M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z\"/>", "eye": "<path d=\"M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m21 21-4.3-4.3\"/>", "city": "<path d=\"M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4M9 10h.01M15 10h.01M9 13h.01M15 13h.01\"/>", "layers": "<path d=\"m12 2 10 5-10 5L2 7z\"/><path d=\"m2 12 10 5 10-5M2 17l10 5 10-5\"/>", "chev": "<path d=\"m9 6 6 6-6 6\"/>", "down": "<path d=\"m6 9 6 6 6-6\"/>", "store": "<path d=\"M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3M9 20v-5h6v5\"/>", "target": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 2v3M12 19v3M2 12h3M19 12h3\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20\"/>", "x": "<path d=\"M18 6 6 18M6 6l12 12\"/>"};
+var ICONS={"vtable": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M3 15h18M9 4v16\"/>", "vcards": "<rect x=\"3\" y=\"3\" width=\"7.5\" height=\"7.5\" rx=\"1.5\"/><rect x=\"13.5\" y=\"3\" width=\"7.5\" height=\"7.5\" rx=\"1.5\"/><rect x=\"3\" y=\"13.5\" width=\"7.5\" height=\"7.5\" rx=\"1.5\"/><rect x=\"13.5\" y=\"13.5\" width=\"7.5\" height=\"7.5\" rx=\"1.5\"/>", "vlist": "<path d=\"M8 6h13M8 12h13M8 18h13\"/><circle cx=\"3.5\" cy=\"6\" r=\"1\"/><circle cx=\"3.5\" cy=\"12\" r=\"1\"/><circle cx=\"3.5\" cy=\"18\" r=\"1\"/>", "vaccordion": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"5\" rx=\"1.5\"/><rect x=\"3\" y=\"10\" width=\"18\" height=\"11\" rx=\"1.5\"/><path d=\"M15 5.5l1.5 1 1.5-1\"/>", "pin": "<path d=\"M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z\"/><circle cx=\"12\" cy=\"10\" r=\"2.6\"/>", "phone": "<path d=\"M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z\"/>", "eye": "<path d=\"M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m21 21-4.3-4.3\"/>", "city": "<path d=\"M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4M9 10h.01M15 10h.01M9 13h.01M15 13h.01\"/>", "layers": "<path d=\"m12 2 10 5-10 5L2 7z\"/><path d=\"m2 12 10 5 10-5M2 17l10 5 10-5\"/>", "chev": "<path d=\"m9 6 6 6-6 6\"/>", "down": "<path d=\"m6 9 6 6 6-6\"/>", "store": "<path d=\"M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3M9 20v-5h6v5\"/>", "target": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 2v3M12 19v3M2 12h3M19 12h3\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20\"/>", "x": "<path d=\"M18 6 6 18M6 6l12 12\"/>"};
 function ico(n,cls){return '<svg class="kbl2-ico'+(cls?' '+cls:'')+'" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+(ICONS[n]||'')+'</svg>';}
 
 function plainPhones(v){ var n=splitPhoneNumbers(v); return n.length?'<span class="kbl2-phone" dir="ltr">'+n.map(function(x){return '<a href="tel:'+esc(x.replace(/[^+0-9]/g,''))+'">'+esc(x)+'</a>';}).join('<span class="kbl2-sep"> / </span>')+'</span>':'—'; }
 function gbadge(b){ return b.group_name?'<span class="kbl2-badge" style="--kbl2-c:'+esc(b.group_color||'#0a6b70')+'">'+esc(b.group_name)+'</span>':''; }
 function mapBtn(b,c){ return c.show_directions?'<a class="kbl2-btn kbl2-btn-primary" target="_blank" rel="noopener" href="'+mapsUrl(b)+'">'+ico('pin')+'<span>'+esc(LBL('show_on_map','View on map'))+'</span></a>':''; }
 function detBtn(b){ return '<button type="button" class="kbl2-btn kbl2-btn-ghost kbl2-open-details" data-id="'+esc(b.id)+'"><span>'+esc(LBL('details','Details'))+'</span>'+ico('chev','kbl2-flip')+'</button>'; }
+var KBL_VIEWS=['table','cards','list','accordion'];
+function viewOptions(c){
+  if(!c.view_switcher||KBL_VIEWS.indexOf(c.baseLayout||c.layout||'table')===-1)return [];
+  var list=Array.isArray(c.views)&&c.views.length?c.views:KBL_VIEWS;
+  return list.filter(function(v,i){return KBL_VIEWS.indexOf(v)!==-1&&list.indexOf(v)===i;});
+}
+function viewSwitcher(c){
+  var views=viewOptions(c);if(views.length<2)return '';
+  var names={table:LBL('view_table','Table'),cards:LBL('view_cards','Cards'),list:LBL('view_list','List'),accordion:LBL('view_accordion','Accordion')};
+  var h='<div class="kbl2-views" role="group" aria-label="'+esc(LBL('view_as','View as'))+'">';
+  views.forEach(function(v){var on=(c.layout||'table')===v;h+='<button type="button" class="kbl2-view'+(on?' is-active':'')+'" data-view="'+v+'" aria-pressed="'+(on?'true':'false')+'" title="'+esc(names[v])+'">'+ico('v'+v)+'<span>'+esc(names[v])+'</span></button>';});
+  return h+'</div>';
+}
 function toolbar(c,items,total,shown){
-  var hasFilters=c.city_filter||c.group_filter, hasSearch=c.search||c.layout==='map-table';
-  if(!hasFilters&&!hasSearch)return '';
+  var hasFilters=c.city_filter||c.group_filter, hasSearch=c.search||c.layout==='map-table', views=viewSwitcher(c);
+  if(!hasFilters&&!hasSearch)return views?'<div class="kbl2-toolbar kbl2-toolbar-views">'+views+'</div>':'';
   var h='<div class="kbl2-toolbar">';
   if(hasSearch)h+='<div class="kbl2-field kbl2-field-search">'+ico('search')+'<input class="kbl2-search" type="search" value="'+esc(c.searchValue||'')+'" placeholder="'+esc(LBL('search_branches','Search branches...'))+'" aria-label="'+esc(LBL('search_label','Search'))+'"></div>';
   if(c.city_filter){
@@ -97,7 +110,7 @@ function toolbar(c,items,total,shown){
   }
   if(hasSearch)h+='<button type="button" class="kbl2-btn kbl2-btn-primary kbl2-submit">'+ico('search')+'<span>'+esc(LBL('search_btn','Search'))+'</span></button>';
   if(hasActiveControls(c))h+='<button type="button" class="kbl2-btn kbl2-btn-ghost kbl2-reset"><span>'+esc(LBL('reset_filters','Reset'))+'</span></button>';
-  h+='</div><div class="kbl2-count" aria-live="polite">'+esc(formatCount(shown,total))+'</div>';
+  h+=views+'</div><div class="kbl2-count" aria-live="polite">'+esc(formatCount(shown,total))+'</div>';
   return h;
 }
 function info(b,c){
@@ -207,7 +220,7 @@ function detailsModal(b,c){
   var h='<div class="kbl2-modal" role="dialog" aria-modal="true" aria-label="'+esc(b.name)+'"><div class="kbl2-modal-box" style="--kbl2-c:'+esc(b.group_color||'#315bea')+'"><button type="button" class="kbl2-iconbtn kbl2-modal-close" aria-label="'+esc(LBL('close','Close'))+'">'+ico('x')+'</button><h3>'+esc(b.name)+'</h3>'+gbadge(b);
   h+='<div class="kbl2-dl">'+f(LBL('city','City'),esc(b.city||''),'city')+f(LBL('address','Address'),esc(b.address||''),'pin')+f(LBL('phone','Phone'),b.phone?plainPhones(b.phone):'','phone')+f(LBL('phone2','Secondary phone'),b.phone2?plainPhones(b.phone2):'','phone')+f(LBL('website','Website'),b.website?'<a target="_blank" rel="noopener noreferrer" href="'+esc(b.website)+'">'+esc(LBL('visit_website','Visit website'))+'</a>':'','globe')+'</div><div class="kbl2-actions">';
   if(b.phone)h+='<a class="kbl2-btn kbl2-btn-call" href="tel:'+esc(primaryPhone(b.phone))+'">'+ico('phone')+'<span>'+esc(LBL('call','Call'))+'</span></a>';
-  if(isFinite(parseFloat(b.latitude))&&isFinite(parseFloat(b.longitude)))h+='<a class="kbl2-btn kbl2-btn-primary" target="_blank" rel="noopener" href="'+mapsUrl(b)+'">'+ico('pin')+'<span>'+esc(LBL('directions','Directions'))+'</span></a>';
+  if(Number.isFinite(Number.parseFloat(b.latitude))&&Number.isFinite(Number.parseFloat(b.longitude)))h+='<a class="kbl2-btn kbl2-btn-primary" target="_blank" rel="noopener" href="'+mapsUrl(b)+'">'+ico('pin')+'<span>'+esc(LBL('directions','Directions'))+'</span></a>';
   return h+'</div></div></div>';
 }
 function paginate($el,page,total,c){
@@ -284,10 +297,19 @@ MapView.prototype.draw=function(){if(!this.el.clientWidth||!this.el.clientHeight
 function App($root){
   this.$root=$root;this.root=$root[0];this.c=JSON.parse($root.attr('data-config')||'{}');
   this.c.sortKey=this.c.sortKey||'name';this.c.sortOrder=this.c.sortOrder==='DESC'?'DESC':'ASC';
+  this.c.baseLayout=this.c.layout||'table';this.viewKey='kbl-view-'+(location.pathname||'')+'-'+($root.index('.kbl-locator-wrap'));
+  try{var saved=window.localStorage.getItem(this.viewKey);if(saved&&viewOptions(this.c).indexOf(saved)!==-1)this.setView(saved,true);}catch(e){}
   this.all=Array.isArray(this.c.items)?this.c.items:[];this.page=1;this.map=null;this.loadingMore=false;this.bind();this.render();
 }
+App.prototype.setView=function(view,silent){
+  if(viewOptions(this.c).indexOf(view)===-1)return;
+  this.$root.removeClass('kbl-layout-'+(this.c.layout||'table')).addClass('kbl-layout-'+view);
+  this.c.layout=view;
+  if(!silent){try{window.localStorage.setItem(this.viewKey,view);}catch(e){}this.page=1;this.render();}
+};
 App.prototype.bind=function(){
   var self=this;
+  this.$root.on('click','.kbl2-view',function(){self.setView(String($(this).data('view')||''));var b=self.$root.find('.kbl2-view[data-view="'+self.c.layout+'"]').get(0);if(b)b.focus({preventScroll:true});});
   this.$root.on('input','.kbl2-search',function(){
     var input=this,start=typeof input.selectionStart==='number'?input.selectionStart:null,end=typeof input.selectionEnd==='number'?input.selectionEnd:null;
     self.c.searchValue=$(input).val()||'';self.page=1;self.render();
@@ -305,7 +327,7 @@ App.prototype.bind=function(){
   this.$root.on('click','.kbl2-modal',function(e){if(e.target===this)self.$root.find('.kbl2-modal').remove();});
   this.$root.on('keydown',function(e){if(e.key==='Escape')self.$root.find('.kbl2-modal').remove();});
   this.$root.on('change','.kbl2-legend input',function(){self.c.hiddenGroups=self.c.hiddenGroups||{};self.c.hiddenGroups[$(this).val()]=!this.checked;self.render();});
-  this.$root.on('click','.kbl-page',function(){self.page=parseInt($(this).data('page'),10)||1;self.render();});
+  this.$root.on('click','.kbl-page',function(){self.page=Number.parseInt($(this).data('page'),10)||1;self.render();});
   $(window).on('scroll.kblInfinite'+(this.root.id||Math.random().toString(36).slice(2)),function(){
     if(self.c.display_mode!=='infinite_scroll'||!self.c.pagination||self.loadingMore)return;
     var items=visibleRows(self.all,self.c),pages=Math.max(1,Math.ceil(items.length/Math.max(1,self.c.per_page||15)));
@@ -328,7 +350,7 @@ App.prototype.select=function(id,fromMarker){
   this.$root.find('.kbl-row[data-id="'+id+'"]').addClass('active');
   if(this.map){
     Object.keys(this.map.markers).forEach(function(k){self.map.markers[k].el.classList.toggle('active',String(k)===String(id));});
-    if(isFinite(parseFloat(b.latitude))&&isFinite(parseFloat(b.longitude))){self.map.center=[b.latitude,b.longitude];self.map.open(b);self.map.draw();}
+    if(Number.isFinite(Number.parseFloat(b.latitude))&&Number.isFinite(Number.parseFloat(b.longitude))){self.map.center=[b.latitude,b.longitude];self.map.open(b);self.map.draw();}
     if(!fromMarker){var r=this.$root.find('.kbl-row[data-id="'+id+'"]').get(0);if(r)r.scrollIntoView({behavior:'smooth',block:'nearest'});}
   }
 };
@@ -356,7 +378,7 @@ App.prototype.renderMap=function(items){
   if(!this.map||this.map.el!==mapEl){if(this.map)this.map.destroy();this.map=new MapView(mapEl,this.c,this);}
   this.map.c=this.c;
   this.map.clear();var pts=[];
-  items.forEach(function(b){var lat=parseFloat(b.latitude),lng=parseFloat(b.longitude);if(!isFinite(lat)||!isFinite(lng)||lat===0&&lng===0)return;self.map.add(b);pts.push([lat,lng]);});
+  items.forEach(function(b){var lat=Number.parseFloat(b.latitude),lng=Number.parseFloat(b.longitude);if(!Number.isFinite(lat)||!Number.isFinite(lng)||lat===0&&lng===0)return;self.map.add(b);pts.push([lat,lng]);});
   this.map.fit(pts);
   if(this.map.legend){
     if((this.c.layout||'table')==='map'){var gs=[],seen={};this.all.forEach(function(b){var k=b.group_slug||'__u__';if(!seen[k]){seen[k]=1;gs.push({k:k,n:b.group_name||LBL('group','Group'),c:b.group_color||'#0a6b70'});}});
@@ -369,7 +391,7 @@ App.prototype.renderMap=function(items){
 };
 window.KBLFrontend={
   updatePreview:function(element,config,items){
-    var root=$(element),layout=config.layout||'table',height=Math.max(300,Math.min(1200,parseInt(config.height,10)||520));
+    var root=$(element),layout=config.layout||'table',height=Math.max(300,Math.min(1200,Number.parseInt(config.height,10)||520));
     root.attr('dir',document.documentElement.dir==='rtl'?'rtl':'ltr')
       .attr('class','kbl-locator-wrap kbl-v2 kbl-layout-'+layout)
       .css({'--kbl-call-color':config.call_color,'--kbl-directions-color':config.directions_color,'--kbl-website-color':config.website_color,'--kbl-card-columns':config.columns});

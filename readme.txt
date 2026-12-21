@@ -4,7 +4,7 @@ Tags: store locator, store finder, branches, locations, maps
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 2.8.0
+Stable tag: 2.9.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -205,6 +205,15 @@ Yes. XLSX is supported directly. Legacy XLS files require PhpSpreadsheet on the 
 No. The plugin does not include analytics or tracking. OpenStreetMap and Google Maps are external services and are contacted only for the documented map functionality.
 
 == Changelog ==
+
+= 2.9.0 =
+* New: visitors can switch between Table, Cards, List and Accordion views. Turn it on in Settings, in the Display Builder, or with view_switcher="true" (optionally views="table,cards"). The chosen view is remembered.
+* New: small city, address and phone icons sit on a light tint in each group's color, with an optional Small icons color in Settings and an icon_color shortcode attribute.
+* New: branches without map coordinates show a "No map location" label, and the Branches screen has a location filter to list them.
+* Fix: the search and filter boxes now show one focus ring that follows their rounded shape.
+* Fix: phone numbers separated by "/" now get separate call links instead of one merged number.
+* Fix: the Branch name size now shows in the Display Builder preview.
+* Code quality and accessibility improvements merged from the GitHub repository.
 
 = 2.8.0 =
 * Fix: branches or groups selected on one admin page are no longer lost when you move to another page. Create Display Code now uses the whole selection across all pages.

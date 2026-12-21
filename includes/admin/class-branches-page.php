@@ -17,9 +17,11 @@ class Branches_Page {
         $city_f   = sanitize_text_field( wp_unslash( $_GET['city'] ?? '' ) );
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin list filter; no state-changing action is performed.
         $group_f  = absint( wp_unslash( $_GET['group_id'] ?? 0 ) );
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin list filter; no state-changing action is performed.
+        $location_f = 'missing' === sanitize_key( wp_unslash( $_GET['location'] ?? '' ) ) ? 'missing' : '';
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin pagination; no state-changing action is performed.
         $page_num = max(1, absint( wp_unslash( $_GET['paged'] ?? 1 ) ));
-        $result   = Branch::query(['search'=>$search,'city'=>$city_f,'group_id'=>$group_f,'page'=>$page_num,'per_page'=>20]);
+        $result   = Branch::query(['search'=>$search,'city'=>$city_f,'group_id'=>$group_f,'location'=>$location_f,'page'=>$page_num,'per_page'=>20]);
         $total    = $result['total'];
         $branches = $result['items'];
         $total_pages = ceil($total / 20);
@@ -64,8 +66,13 @@ class Branches_Page {
                             <option value="<?php echo esc_attr($g->id); ?>" <?php selected($group_f,$g->id); ?>><?php echo esc_html($g->name); ?></option>
                         <?php endforeach; ?>
                     </select>
+                    <label class="screen-reader-text" for="bl-branches-location"><?php esc_html_e('Filter by location','kashida-branch-locator'); ?></label>
+                    <select id="bl-branches-location" name="location">
+                        <option value=""><?php esc_html_e('All locations','kashida-branch-locator'); ?></option>
+                        <option value="missing" <?php selected($location_f,'missing'); ?>><?php esc_html_e('No map location','kashida-branch-locator'); ?></option>
+                    </select>
                     <button type="submit" class="button"><?php esc_html_e('Filter','kashida-branch-locator'); ?></button>
-                    <?php if($search||$city_f||$group_f): ?>
+                    <?php if($search||$city_f||$group_f||$location_f): ?>
                         <a href="<?php echo esc_url(admin_url('admin.php?page=kashida-branch-locator')); ?>" class="button"><?php esc_html_e('Clear','kashida-branch-locator'); ?></a>
                     <?php endif; ?>
                 </div>
@@ -117,7 +124,7 @@ class Branches_Page {
                                 <button type="button" class="button button-small bl-copy-shortcode" data-shortcode="<?php echo esc_attr($branch_shortcode); ?>" aria-label="<?php esc_attr_e('Copy shortcode','kashida-branch-locator'); ?>"><?php esc_html_e('Copy','kashida-branch-locator'); ?></button>
                             </div>
                         </td>
-                        <td class="bl-branch-coords-cell"><span class="bl-data-label"><?php esc_html_e('Coordinates','kashida-branch-locator'); ?></span><code><?php echo esc_html($b->latitude . ', ' . $b->longitude); ?></code></td>
+                        <td class="bl-branch-coords-cell"><span class="bl-data-label"><?php esc_html_e('Coordinates','kashida-branch-locator'); ?></span><code><?php echo esc_html($b->latitude . ', ' . $b->longitude); ?></code><?php if ( 0.0 === (float) $b->latitude && 0.0 === (float) $b->longitude ) : ?> <span class="bl-no-location" title="<?php esc_attr_e('This branch will not appear on the map until you add its coordinates.','kashida-branch-locator'); ?>"><?php esc_html_e('No map location','kashida-branch-locator'); ?></span><?php endif; ?></td>
                         <td class="bl-row-actions">
                             <div class="bl-row-actions-wrap">
                             <button type="button" class="button button-primary button-small bl-open-display-builder" data-branch="<?php echo esc_attr($b->slug); ?>" data-branch-name="<?php echo esc_attr($b->name); ?>" data-branch-city="<?php echo esc_attr($b->city); ?>" data-branch-address="<?php echo esc_attr($b->address); ?>" data-branch-phone="<?php echo esc_attr($b->phone); ?>" data-branch-phone2="<?php echo esc_attr($b->phone2 ?? ''); ?>" data-branch-website="<?php echo esc_attr($b->website ?? ''); ?>" data-branch-latitude="<?php echo esc_attr($b->latitude); ?>" data-branch-longitude="<?php echo esc_attr($b->longitude); ?>" data-branch-group-name="<?php echo esc_attr($b->group_name ?? ''); ?>" data-branch-group-slug="<?php echo esc_attr($b->group_slug ?? ''); ?>" data-group-color="<?php echo esc_attr($b->group_color ?? '#0a6b70'); ?>"><?php esc_html_e('Display','kashida-branch-locator'); ?></button>
@@ -253,6 +260,7 @@ class Branches_Page {
                             <label class="bl-builder-check"><input type="checkbox" data-builder-option="group_filter" checked> <?php esc_html_e('Group filter','kashida-branch-locator'); ?></label>
                             <label class="bl-builder-check"><input type="checkbox" data-builder-option="call" checked> <?php esc_html_e('Call button','kashida-branch-locator'); ?></label>
                             <label class="bl-builder-check"><input type="checkbox" data-builder-option="directions" checked> <?php esc_html_e('Directions button','kashida-branch-locator'); ?></label>
+                            <label class="bl-builder-check"><input type="checkbox" data-builder-option="view_switcher"> <?php esc_html_e('Let visitors switch the view','kashida-branch-locator'); ?></label>
                             <label><span><?php esc_html_e('Results per page','kashida-branch-locator'); ?></span><input type="number" min="1" max="100" value="15" data-builder-option="per_page"></label>
                             <label><span><?php esc_html_e('Map height','kashida-branch-locator'); ?></span><input type="number" min="300" max="1200" value="520" data-builder-option="height"></label>
                             <label><span><?php esc_html_e('Map zoom','kashida-branch-locator'); ?></span><input type="number" min="1" max="18" value="6" data-builder-option="zoom"></label>

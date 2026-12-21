@@ -120,6 +120,7 @@ class Groups_Page {
                             <label class="bl-builder-check"><input type="checkbox" data-builder-option="group_filter" checked> <?php esc_html_e('Group filter','kashida-branch-locator'); ?></label>
                             <label class="bl-builder-check"><input type="checkbox" data-builder-option="call" checked> <?php esc_html_e('Call button','kashida-branch-locator'); ?></label>
                             <label class="bl-builder-check"><input type="checkbox" data-builder-option="directions" checked> <?php esc_html_e('Directions button','kashida-branch-locator'); ?></label>
+                            <label class="bl-builder-check"><input type="checkbox" data-builder-option="view_switcher"> <?php esc_html_e('Let visitors switch the view','kashida-branch-locator'); ?></label>
                             <label><span><?php esc_html_e('Results per page','kashida-branch-locator'); ?></span><input type="number" min="1" max="100" value="15" data-builder-option="per_page"></label>
                             <label><span><?php esc_html_e('Map height','kashida-branch-locator'); ?></span><input type="number" min="300" max="1200" value="520" data-builder-option="height"></label>
                             <label><span><?php esc_html_e('Map zoom','kashida-branch-locator'); ?></span><input type="number" min="1" max="18" value="6" data-builder-option="zoom"></label>

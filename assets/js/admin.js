@@ -228,6 +228,7 @@
  m.find('[data-builder-option="columns"]').val(3);
  m.find('[data-builder-option="group_cards"]').prop('checked', false);
  m.find('[data-builder-option="font_size"],[data-builder-option="title_size"]').val('');
+ m.find('[data-builder-option="view_switcher"]').prop('checked', false);
  }
     function updateGeneratedShortcode() { var m = $('#bl-display-builder-modal'), type = m.data('selection-type') || 'group', values = String(m.data('selection-values') || '').split(',').filter(Boolean), group = m.data('group') || '', layout = m.find('input[name="bl-builder-layout"]:checked').val() || 'table', a = [];
  if (type === 'branch') {
@@ -259,6 +260,8 @@
         a.push('height="' + Math.max(300, Math.min(1200, height)) + '"');
  if (zoom !== 6)
         a.push('zoom="' + Math.max(1, Math.min(18, zoom)) + '"');
+ if (m.find('[data-builder-option="view_switcher"]').prop('checked') && ['table', 'cards', 'list', 'accordion'].indexOf(layout) !== -1)
+        a.push('view_switcher="true"');
  ['font_size', 'title_size'].forEach(function (k) { var v = Number.parseInt(m.find('[data-builder-option="' + k + '"]').val(), 10);
  if (v > 0)
         a.push(k + '="' + Math.max(10, Math.min(72, v)) + '"');
@@ -293,7 +296,7 @@
                 height: Number.parseInt(m.find('[data-builder-option="height"]').val(), 10) || 520,
                 zoom: Number.parseInt(m.find('[data-builder-option="zoom"]').val(), 10) || 6,
                 columns: Number.parseInt(m.find('[data-builder-option="columns"]').val(), 10) || 3,
-                group_cards: checked('group_cards'), show_call: checked('call'),
+                group_cards: checked('group_cards'), show_call: checked('call'), view_switcher: checked('view_switcher'),
                 show_directions: checked('directions'), show_website: true,
                 sortKey: 'name', sortOrder: 'ASC'
             };
@@ -318,8 +321,8 @@
                 var fontSize = Number.parseInt(m.find('[data-builder-option="font_size"]').val(), 10), titleSize = Number.parseInt(m.find('[data-builder-option="title_size"]').val(), 10);
                 target.style.fontSize = fontSize > 0 ? Math.max(10, Math.min(72, fontSize)) + 'px' : '';
                 target.style.setProperty('--kbl2-title-size', titleSize > 0 ? Math.max(10, Math.min(72, titleSize)) + 'px' : '');
-                target.classList.toggle('kbl-has-title-size', titleSize > 0);
                 win.KBLFrontend.updatePreview(target, config, items);
+                target.classList.toggle('kbl-has-title-size', titleSize > 0);
             }
         }
 
@@ -466,7 +469,7 @@
         btn.prop('disabled', true).text((KashidaBranchLocatorAdmin.i18n.selecting_results || 'Selecting…'));
         $.post(KashidaBranchLocatorAdmin.ajax_url, {
             action: 'kashida_branch_locator_select_all_branches', nonce: KashidaBranchLocatorAdmin.nonce,
-            search: form.find('[name="s"]').val() || '', city: form.find('[name="city"]').val() || '', group_id: form.find('[name="group_id"]').val() || ''
+            search: form.find('[name="s"]').val() || '', city: form.find('[name="city"]').val() || '', group_id: form.find('[name="group_id"]').val() || '', location: form.find('[name="location"]').val() || ''
         }).done(function (r) {
             if (!r.success || !r.data || !Array.isArray(r.data.ids)) {
                 notify((r.data && r.data.message) || KashidaBranchLocatorAdmin.i18n.request_failed, 'error');

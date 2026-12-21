@@ -1071,3 +1071,30 @@ msgstr ""
 
 msgid "Clear selection"
 msgstr ""
+
+msgid "Small icons"
+msgstr ""
+
+msgid "City, address and phone icons, shown on a light tint. Empty uses each group color."
+msgstr ""
+
+msgid "Let visitors switch the view"
+msgstr ""
+
+msgid "Shows Table, Cards, List and Accordion buttons above the results. Per shortcode use view_switcher=\"true\" and, optionally, views=\"table,cards\"."
+msgstr ""
+
+msgid "View as"
+msgstr ""
+
+msgid "Filter by location"
+msgstr ""
+
+msgid "All locations"
+msgstr ""
+
+msgid "No map location"
+msgstr ""
+
+msgid "This branch will not appear on the map until you add its coordinates."
+msgstr ""

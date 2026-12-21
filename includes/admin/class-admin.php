@@ -263,7 +263,7 @@ add_action( 'admin_head', [ $this, 'collapse_inactive_kashida_submenus' ] );
             $clean = sanitize_hex_color( is_string( $value ) ? $value : '' );
             return is_string( $clean ) ? $clean : '';
         };
-        foreach ( [ 'call', 'directions', 'details', 'website' ] as $name ) {
+        foreach ( [ 'call', 'directions', 'details', 'website', 'icon' ] as $name ) {
             register_setting( 'kashida_branch_locator_settings', 'kashida_branch_locator_btn_' . $name . '_color', [
                 'type' => 'string',
                 'sanitize_callback' => $hex,
@@ -295,6 +295,13 @@ add_action( 'admin_head', [ $this, 'collapse_inactive_kashida_submenus' ] );
                 'default' => 0,
             ] );
         }
+        register_setting( 'kashida_branch_locator_settings', 'kashida_branch_locator_view_switcher', [
+            'type' => 'string',
+            'sanitize_callback' => static function ( $value ): string {
+                return '1' === (string) $value ? '1' : '0';
+            },
+            'default' => '0',
+        ] );
         register_setting( 'kashida_branch_locator_settings', 'kashida_branch_locator_container_align', [
             'type' => 'string',
             'sanitize_callback' => static function ( $value ): string {
@@ -365,7 +372,9 @@ add_action( 'admin_head', [ $this, 'collapse_inactive_kashida_submenus' ] );
             'call'       => [ __( 'Call button', 'kashida-branch-locator' ), __( 'Phone call button. Empty uses the plugin green.', 'kashida-branch-locator' ), '#147d64' ],
             'details'    => [ __( 'Details button', 'kashida-branch-locator' ), __( 'Outlined button and icon on cards and tables. Empty follows your theme accent color.', 'kashida-branch-locator' ), '#1f4fa8' ],
             'website'    => [ __( 'Website button', 'kashida-branch-locator' ), __( 'Visit website button. Empty uses the plugin copper tone.', 'kashida-branch-locator' ), '#a64f2b' ],
+            'icon'       => [ __( 'Small icons', 'kashida-branch-locator' ), __( 'City, address and phone icons, shown on a light tint. Empty uses each group color.', 'kashida-branch-locator' ), '#1f4fa8' ],
         ];
+        $view_switcher = '1' === (string) get_option( 'kashida_branch_locator_view_switcher', '0' );
         ?>
         <div class="wrap bl-admin-wrap bl-settings-wrap">
             <?php Header::render(); ?>
@@ -424,6 +433,7 @@ add_action( 'admin_head', [ $this, 'collapse_inactive_kashida_submenus' ] );
                         <div class="bl-width-control">
                             <label for="kbl-container-width"><?php esc_html_e( 'Maximum width (px)', 'kashida-branch-locator' ); ?></label>
                             <div class="bl-width-row">
+                                <label class="screen-reader-text" for="kbl-container-width-range"><?php esc_html_e( 'Maximum width (px)', 'kashida-branch-locator' ); ?></label>
                                 <input type="range" id="kbl-container-width-range" min="0" max="2400" step="20" value="<?php echo esc_attr( (string) $width ); ?>">
                                 <input type="number" id="kbl-container-width" name="kashida_branch_locator_container_width" min="0" max="2400" step="10" value="<?php echo esc_attr( (string) $width ); ?>">
                             </div>
@@ -447,6 +457,11 @@ add_action( 'admin_head', [ $this, 'collapse_inactive_kashida_submenus' ] );
                             <label for="kbl-title-size"><?php esc_html_e( 'Branch name size (px)', 'kashida-branch-locator' ); ?></label>
                             <div class="bl-width-row"><input type="number" id="kbl-title-size" name="kashida_branch_locator_title_size" min="0" max="72" step="1" value="<?php echo esc_attr( (string) $title_size ); ?>"></div>
                             <p class="description"><?php esc_html_e( '0 follows your theme. Per shortcode you can use font_size="16" and title_size="20".', 'kashida-branch-locator' ); ?></p>
+                        </div>
+                        <div class="bl-view-switcher-control">
+                            <input type="hidden" name="kashida_branch_locator_view_switcher" value="0">
+                            <label class="bl-settings-choice"><input type="checkbox" name="kashida_branch_locator_view_switcher" value="1" <?php checked( $view_switcher ); ?>><span><strong><?php esc_html_e( 'Let visitors switch the view', 'kashida-branch-locator' ); ?></strong></span></label>
+                            <p class="description"><?php esc_html_e( 'Shows Table, Cards, List and Accordion buttons above the results. Per shortcode use view_switcher="true" and, optionally, views="table,cards".', 'kashida-branch-locator' ); ?></p>
                         </div>
                     </div>
                 </section>
@@ -553,6 +568,7 @@ add_action( 'admin_head', [ $this, 'collapse_inactive_kashida_submenus' ] );
         $search = sanitize_text_field( $post['search'] ?? '' );
         $city = sanitize_text_field( $post['city'] ?? '' );
         $group_id = absint( $post['group_id'] ?? 0 );
+        $location = 'missing' === ( $post['location'] ?? '' ) ? 'missing' : '';
         $ids = [];
         $items = [];
         $page = 1;
@@ -561,6 +577,7 @@ add_action( 'admin_head', [ $this, 'collapse_inactive_kashida_submenus' ] );
                 'search' => $search,
                 'city' => $city,
                 'group_id' => $group_id,
+                'location' => $location,
                 'page' => $page,
                 'per_page' => 100,
             ] );

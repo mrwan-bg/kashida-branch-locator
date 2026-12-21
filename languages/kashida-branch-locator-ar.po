@@ -945,3 +945,30 @@ msgstr "القيمة 0 تتبع القالب. ويمكنك في كل رمز قص
 
 msgid "Clear selection"
 msgstr "مسح الاختيار"
+
+msgid "Small icons"
+msgstr "الأيقونات الصغيرة"
+
+msgid "City, address and phone icons, shown on a light tint. Empty uses each group color."
+msgstr "أيقونات المدينة والعنوان والهاتف، تظهر على خلفية ملونة خفيفة. اتركه فارغاً لاستخدام لون كل مجموعة."
+
+msgid "Let visitors switch the view"
+msgstr "السماح للزوار بتغيير طريقة العرض"
+
+msgid "Shows Table, Cards, List and Accordion buttons above the results. Per shortcode use view_switcher=\"true\" and, optionally, views=\"table,cards\"."
+msgstr "يعرض أزرار الجدول والبطاقات والقائمة والأكورديون فوق النتائج. وفي الرمز القصير استخدم view_switcher=\"true\" ويمكنك تحديد الطرق مثل views=\"table,cards\"."
+
+msgid "View as"
+msgstr "طريقة العرض"
+
+msgid "Filter by location"
+msgstr "تصفية حسب الموقع"
+
+msgid "All locations"
+msgstr "كل المواقع"
+
+msgid "No map location"
+msgstr "بلا موقع على الخريطة"
+
+msgid "This branch will not appear on the map until you add its coordinates."
+msgstr "لن يظهر هذا الفرع على الخريطة حتى تضيف إحداثياته."
