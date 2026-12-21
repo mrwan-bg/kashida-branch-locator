@@ -1,0 +1,947 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Kashida Branch Locator 2.5.33\n"
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
+
+msgid "Table"
+msgstr "جدول"
+
+msgid "Cards"
+msgstr "بطاقات"
+
+msgid "List"
+msgstr "قائمة"
+
+msgid "Accordion"
+msgstr "قائمة قابلة للطي"
+
+msgid "Map"
+msgstr "خريطة"
+
+msgid "Map + Table"
+msgstr "خريطة + جدول"
+
+msgid "A clean tabular view for structured branch data."
+msgstr "عرض جدولي منظم لبيانات الفروع."
+
+msgid "Modern responsive cards with optional actions."
+msgstr "بطاقات حديثة ومتجاوبة مع إمكانية إضافة أزرار الإجراءات."
+
+msgid "A compact list for simple directories."
+msgstr "قائمة مختصرة لعرض الفروع بطريقة بسيطة."
+
+msgid "Expandable branch details that save space."
+msgstr "تفاصيل فروع قابلة للفتح لتوفير المساحة."
+
+msgid "Interactive map with clickable branch markers."
+msgstr "خريطة تفاعلية تحتوي على علامات قابلة للنقر للفروع."
+
+msgid "Interactive map linked to the branch table."
+msgstr "خريطة تفاعلية مرتبطة بجدول الفروع."
+
+msgid "All branches"
+msgstr "كل الفروع"
+
+msgid "Specific group"
+msgstr "مجموعة محددة"
+
+msgid "Map + table"
+msgstr "خريطة + جدول"
+
+msgid "Specific city"
+msgstr "مدينة محددة"
+
+msgid "Specific branch"
+msgstr "فرع محدد"
+
+msgid "Getting started"
+msgstr "البدء"
+
+msgid "Branch directory"
+msgstr "دليل الفروع"
+
+msgid "Manage branches, group locations, and publish a searchable directory using a shortcode."
+msgstr "أدر الفروع ومجموعات المواقع وانشر دليلًا قابلًا للبحث باستخدام رمز قصير."
+
+msgid "Add your branches"
+msgstr "أضف فروعك"
+
+msgid "Create branch records with a name, city, address, phone, coordinates, and optional group."
+msgstr "أنشئ سجلات الفروع متضمنة الاسم والمدينة والعنوان والهاتف والإحداثيات والمجموعة الاختيارية."
+
+msgid "Organize with groups"
+msgstr "نظّم الفروع باستخدام المجموعات"
+
+msgid "Create groups to categorize branches and give each group its own color."
+msgstr "أنشئ مجموعات لتصنيف الفروع وتخصيص لون لكل مجموعة."
+
+msgid "Publish the directory"
+msgstr "انشر دليل الفروع"
+
+msgid "Paste the generated shortcode into any WordPress page, post, widget, or builder shortcode element."
+msgstr "ألصق الرمز القصير المُنشأ في أي صفحة أو تدوينة أو ودجت أو عنصر رموز قصيرة في أداة بناء الصفحات."
+
+msgid "Recommended workflow"
+msgstr "سير العمل الموصى به"
+
+msgid "Display Builder"
+msgstr "منشئ العرض"
+
+msgid "No shortcode knowledge required"
+msgstr "لا حاجة إلى معرفة الرموز القصيرة"
+
+msgid "The recommended method is to open Groups → Display. Select a layout, choose the information and actions you want, adjust map settings when needed, then copy the generated shortcode."
+msgstr "الطريقة الموصى بها هي فتح «المجموعات ← العرض»، ثم اختيار التخطيط والمعلومات والإجراءات المطلوبة، وضبط إعدادات الخريطة عند الحاجة، ثم نسخ الرمز القصير المُنشأ."
+
+msgid "Choose layout"
+msgstr "اختر التخطيط"
+
+msgid "Choose fields"
+msgstr "اختر الحقول"
+
+msgid "Set options"
+msgstr "اضبط الخيارات"
+
+msgid "Copy shortcode"
+msgstr "انسخ الرمز القصير"
+
+msgid "Bulk tools"
+msgstr "أدوات جماعية"
+
+msgid "Select and combine"
+msgstr "تحديد ودمج"
+
+msgid "Select multiple branches or groups from their tables. You can delete the selected items at once, or open Display Builder to generate one shortcode that combines all selected items."
+msgstr "حدد عدة فروع أو مجموعات من الجداول. يمكنك حذف العناصر المحددة دفعة واحدة أو فتح منشئ العرض لإنشاء رمز قصير واحد يجمعها."
+
+msgid "Select items"
+msgstr "حدد العناصر"
+
+msgid "Create display code"
+msgstr "أنشئ رمز العرض"
+
+msgid "Choose layout and fields"
+msgstr "اختر التخطيط والحقول"
+
+msgid "Copy and publish"
+msgstr "انسخ وانشر"
+
+msgid "Multiple groups"
+msgstr "مجموعات متعددة"
+
+msgid "Multiple branches"
+msgstr "فروع متعددة"
+
+msgid "Visitor controls"
+msgstr "أدوات الزائر"
+
+msgid "Search, filter, and sort"
+msgstr "البحث والتصفية والترتيب"
+
+msgid "Use Display Builder to enable live search, city and group filters, and sorting. In table layouts, visitors sort directly by clicking sortable column headers; there is no separate sorting box. The search button opens the search field without leaving the table header. Result counts, reset, and pagination update immediately without reloading the page."
+msgstr "استخدم منشئ العرض لتفعيل البحث الفوري والتصفية حسب المدينة والمجموعة والترتيب. في تخطيط الجدول، يمكن للزوار الترتيب بالنقر على عناوين الأعمدة القابلة للترتيب. يفتح زر البحث حقل البحث داخل رأس الجدول، ويتم تحديث عدد النتائج وإعادة الضبط وترقيم الصفحات فورًا دون إعادة تحميل الصفحة."
+
+msgid "Map interaction"
+msgstr "التفاعل مع الخريطة"
+
+msgid "Table and map stay connected"
+msgstr "الجدول والخريطة مترابطان"
+
+msgid "In Map + Table, clicking a branch row centers the map on that branch and opens its marker. Clicking a map marker selects and highlights the matching row; when pagination is enabled, the table moves to the page containing that branch. Search and filters update the visible markers at the same time."
+msgstr "في تخطيط «خريطة + جدول»، يؤدي النقر على صف الفرع إلى توسيط الخريطة عليه وفتح علامته. يؤدي النقر على علامة الخريطة إلى تحديد الصف المطابق وإبرازه. وعند تفعيل ترقيم الصفحات، ينتقل الجدول إلى الصفحة التي تحتوي على الفرع. كما تحدّث عمليات البحث والتصفية العلامات الظاهرة بالتزامن."
+
+msgid "Filter or search"
+msgstr "صفِّ النتائج أو ابحث"
+
+msgid "Select a row or marker"
+msgstr "حدد صفًا أو علامة"
+
+msgid "Inspect the location"
+msgstr "استعرض الموقع"
+
+msgid "Layouts"
+msgstr "التخطيطات"
+
+msgid "Choose the right presentation"
+msgstr "اختر طريقة العرض المناسبة"
+
+msgid "Table is best for comparing many fields at once. Cards give each branch a more spacious visual block. List is a compact horizontal directory for larger branch sets. Accordion saves space by revealing details on demand. Map focuses on geography, while Map + Table combines the map with the data table."
+msgstr "يُناسب الجدول مقارنة عدة حقول معًا. وتمنح البطاقات كل فرع مساحة عرض أكبر. أما القائمة فهي دليل أفقي مختصر للمجموعات الكبيرة. ويوفر العرض القابل للطي مساحة بإظهار التفاصيل عند الطلب. تركز الخريطة على المواقع الجغرافية، بينما يجمع تخطيط «خريطة + جدول» بين الخريطة وبيانات الجدول."
+
+msgid "Shortcodes"
+msgstr "الرموز القصيرة"
+
+msgid "Ready-to-use examples"
+msgstr "أمثلة جاهزة للاستخدام"
+
+msgid "Copy"
+msgstr "نسخ"
+
+msgid "Mobile map controls"
+msgstr "التحكم بالخريطة على الهاتف"
+
+msgid "On desktop, drag the map with the mouse. On touch screens, one finger is reserved for normal page scrolling; use two fingers to move the map. Zoom controls remain available on the map."
+msgstr "على الكمبيوتر، اسحب الخريطة باستخدام الفأرة. وعلى الشاشات اللمسية، يُستخدم إصبع واحد للتمرير العادي للصفحة، وإصبعان لتحريك الخريطة. وتظل أدوات التكبير متاحة على الخريطة."
+
+msgid "Performance"
+msgstr "الأداء"
+
+msgid "For large branch directories, use pagination and only enable the fields, filters, and map features you need. Map layouts use valid coordinates only, while search, sorting, and filtering run on the loaded branch data without a page reload."
+msgstr "في أدلة الفروع الكبيرة، استخدم ترقيم الصفحات وفعّل الحقول وعوامل التصفية وميزات الخريطة التي تحتاج إليها فقط. تستخدم عروض الخرائط الإحداثيات الصحيحة فقط، بينما يعمل البحث والترتيب والتصفية على بيانات الفروع المحمّلة دون إعادة تحميل الصفحة."
+
+msgid "Troubleshooting"
+msgstr "استكشاف الأخطاء وإصلاحها"
+
+msgid "Common issues"
+msgstr "المشكلات الشائعة"
+
+msgid "A branch does not appear on the map"
+msgstr "لا يظهر أحد الفروع على الخريطة"
+
+msgid "Check that both Lat and Lng are valid decimal coordinates. Branches without valid coordinates remain available in non-map layouts but are skipped on the map."
+msgstr "تحقق من أن خط العرض وخط الطول إحداثيات عشرية صحيحة. تظل الفروع التي لا تحتوي على إحداثيات صحيحة متاحة في التخطيطات غير المعتمدة على الخريطة، لكنها لا تظهر عليها."
+
+msgid "The import preview shows an error"
+msgstr "تظهر رسالة خطأ في معاينة الاستيراد"
+
+msgid "Review the row message in the Status column. The most common causes are a missing Name, invalid coordinates, or an incorrectly formatted Location value."
+msgstr "راجع رسالة الصف في عمود الحالة. أكثر الأسباب شيوعًا هي غياب الاسم أو عدم صحة الإحداثيات أو تنسيق الموقع بصورة غير صحيحة."
+
+msgid "How do I combine branches or groups?"
+msgstr "كيف أدمج الفروع أو المجموعات؟"
+
+msgid "Select the required branches or groups in their table, choose Create Display Code, then configure the combined display in Display Builder."
+msgstr "حدد الفروع أو المجموعات المطلوبة في الجدول، واختر «إنشاء رمز العرض»، ثم اضبط العرض المدمج في منشئ العرض."
+
+msgid "Do map layouts require an API key?"
+msgstr "هل تتطلب تخطيطات الخرائط مفتاح API؟"
+
+msgid "No. The plugin uses OpenStreetMap tiles and does not require a Google Maps API key. Directions open Google Maps only after the visitor chooses the Directions button."
+msgstr "لا. تستخدم الإضافة خرائط OpenStreetMap ولا تحتاج إلى مفتاح Google Maps API. ولا تُفتح خرائط Google للاتجاهات إلا بعد اختيار الزائر زر الاتجاهات."
+
+msgid "How does the table search work?"
+msgstr "كيف يعمل البحث في الجدول؟"
+
+msgid "Click the search icon in the table header to open the search field. Search matches branch name, city, address, phone, and group. The field stays focused while you type and can be cleared with the × button."
+msgstr "انقر أيقونة البحث في رأس الجدول لفتح حقل البحث. يشمل البحث اسم الفرع والمدينة والعنوان والهاتف والمجموعة. يبقى الحقل نشطًا أثناء الكتابة ويمكن مسحه بزر ×."
+
+msgid "How do I sort a table?"
+msgstr "كيف أرتب الجدول؟"
+
+msgid "When sorting is enabled, click the Branch, City, or Group column heading. The arrow shows the active direction. There is no separate sorting control in the visitor interface."
+msgstr "عند تفعيل الترتيب، انقر عنوان عمود الفرع أو المدينة أو المجموعة. يشير السهم إلى اتجاه الترتيب الحالي. لا يوجد عنصر منفصل للتحكم بالترتيب في واجهة الزائر."
+
+msgid "Maps"
+msgstr "الخرائط"
+
+msgid "Map and Map + Table require valid latitude and longitude values for each branch. Clicking a marker selects the matching branch; clicking a branch selects its marker. Map tiles are provided by OpenStreetMap."
+msgstr "يتطلب تخطيطا الخريطة والخريطة مع الجدول قيمتي خط عرض وخط طول صحيحتين لكل فرع. يؤدي النقر على العلامة إلى تحديد الفرع المطابق، والنقر على الفرع إلى تحديد علامته. توفر OpenStreetMap مربعات الخريطة."
+
+msgid "Import"
+msgstr "الاستيراد"
+
+msgid "For XLSX or CSV, use columns such as Name, City, Address, Phone, Lat, Lng, and Group. The downloadable XLSX template contains column instructions and no sample locations. Preview the import before running it."
+msgstr "لملفات XLSX أو CSV، استخدم أعمدة مثل الاسم والمدينة والعنوان والهاتف وخط العرض وخط الطول والمجموعة. يحتوي قالب XLSX القابل للتنزيل على تعليمات الأعمدة دون مواقع تجريبية. عاين البيانات قبل تنفيذ الاستيراد."
+
+msgid "Open Import"
+msgstr "فتح الاستيراد"
+
+msgid "Download sample file"
+msgstr "تنزيل الملف النموذجي"
+
+msgid "Website button color"
+msgstr "لون زر الموقع الإلكتروني"
+
+msgid "Visit website"
+msgstr "زيارة الموقع الإلكتروني"
+
+msgid "Call button color"
+msgstr "لون زر الاتصال"
+
+msgid "Directions button color"
+msgstr "لون زر الاتجاهات"
+
+msgid "Group cards under group headings"
+msgstr "تجميع البطاقات تحت عناوين المجموعات"
+
+msgid "Website URL"
+msgstr "رابط الموقع الإلكتروني"
+
+msgid "Secondary phone"
+msgstr "رقم الهاتف الثاني"
+
+msgid "Showing %1$d of %2$d results."
+msgstr "عرض %1$d من أصل %2$d نتيجة."
+
+msgid "Organize branches into groups and create reusable display codes."
+msgstr "نظّم الفروع ضمن مجموعات وأنشئ رموز عرض قابلة لإعادة الاستخدام."
+
+msgid "Upload an Excel (.xlsx) or CSV file. Columns: Name, City, Address, Phone, Lat, Lng, Group. Location (lat,lng) is also supported."
+msgstr "ارفع ملف Excel (.xlsx) أو CSV. الأعمدة: الاسم، المدينة، العنوان، الهاتف، خط العرض، خط الطول، المجموعة. كما يمكن استخدام حقل الموقع بصيغة (خط العرض، خط الطول)."
+
+msgid "Use the template as a reference. It contains column instructions only and no sample locations."
+msgstr "استخدم القالب مرجعًا لتجهيز البيانات؛ فهو يحتوي على تعليمات الأعمدة فقط ولا يتضمن مواقع تجريبية."
+
+msgid "Search branches"
+msgstr "ابحث عن الفروع"
+
+msgid "Search"
+msgstr "بحث"
+
+msgid "Search Branches"
+msgstr "ابحث عن الفروع"
+
+msgid "Add New Group"
+msgstr "إضافة مجموعة جديدة"
+
+msgid "Select all groups"
+msgstr "تحديد جميع المجموعات"
+
+msgid "Create Display Code"
+msgstr "إنشاء رمز العرض"
+
+msgid "Delete Selected"
+msgstr "حذف المحدد"
+
+msgid "Actions"
+msgstr "الإجراءات"
+
+msgid "Branches"
+msgstr "الفروع"
+
+msgid "Display"
+msgstr "عرض"
+
+msgid "Edit"
+msgstr "تعديل"
+
+msgid "Delete"
+msgstr "حذف"
+
+msgid "Add Group"
+msgstr "إضافة مجموعة"
+
+msgid "Save"
+msgstr "حفظ"
+
+msgid "Cancel"
+msgstr "إلغاء"
+
+msgid "Import Branches"
+msgstr "استيراد الفروع"
+
+msgid "Prepare your file"
+msgstr "جهّز ملفك"
+
+msgid "Drag & drop your file here, or click to browse"
+msgstr "اسحب الملف وأفلته هنا، أو انقر لاستعراض الملفات"
+
+msgid "Browse File"
+msgstr "استعراض الملفات"
+
+msgid "Update existing branches (matched by name)"
+msgstr "تحديث الفروع الموجودة (حسب تطابق الاسم)"
+
+msgid "Preview Import"
+msgstr "معاينة الاستيراد"
+
+msgid "Preview"
+msgstr "معاينة"
+
+msgid "Run Import"
+msgstr "تنفيذ الاستيراد"
+
+msgid "Download Error Report"
+msgstr "تنزيل تقرير الأخطاء"
+
+msgid "Add your data"
+msgstr "أضف بياناتك"
+
+msgid "Create groups and branches manually, or import them from XLSX or CSV."
+msgstr "أنشئ المجموعات والفروع يدويًا، أو استوردها من ملفات XLSX أو CSV."
+
+msgid "Build the display"
+msgstr "أنشئ طريقة العرض"
+
+msgid "Open Display from a group, choose the layout and fields, then generate the shortcode."
+msgstr "افتح «عرض» من إحدى المجموعات، واختر التخطيط والحقول، ثم أنشئ الرمز القصير."
+
+msgid "Paste and publish"
+msgstr "أدرج وانشر"
+
+msgid "Paste the generated shortcode into any WordPress page, post, or widget."
+msgstr "ألصق الرمز القصير الذي أنشأته في أي صفحة أو تدوينة أو ودجت في ووردبريس."
+
+msgid "A simple way to manage branches, groups, maps, and responsive location directories."
+msgstr "طريقة سهلة لإدارة الفروع والمجموعات والخرائط وأدلة المواقع المتجاوبة."
+
+msgid "Open Groups"
+msgstr "فتح المجموعات"
+
+msgid "Upload an Excel (.xlsx) or CSV file."
+msgstr "ارفع ملف Excel بامتداد \u200e.xlsx\u200e أو ملف CSV."
+
+msgid "All Groups"
+msgstr "كل المجموعات"
+
+msgid "All Cities"
+msgstr "كل المدن"
+
+msgid "Branch name, city, address or phone number"
+msgstr "اسم الفرع أو المدينة أو العنوان أو رقم الهاتف"
+
+msgid "View plugin on Kashida"
+msgstr "عرض الإضافة على موقع كشيدة"
+
+msgid "Settings"
+msgstr "الإعدادات"
+
+msgid "Configure default group colors and how branch results are displayed."
+msgstr "اضبط الألوان الافتراضية للمجموعات وطريقة عرض نتائج الفروع."
+
+msgid "Group Appearance"
+msgstr "مظهر المجموعات"
+
+msgid "Choose the initial color used for newly created groups."
+msgstr "اختر اللون الافتراضي للمجموعات الجديدة."
+
+msgid "Default group color"
+msgstr "لون المجموعة الافتراضي"
+
+msgid "This color is applied when a new group is created. You can customize each group later."
+msgstr "يُطبّق هذا اللون عند إنشاء مجموعة جديدة، ويمكنك تخصيص لون كل مجموعة لاحقًا."
+
+msgid "Branch Display"
+msgstr "عرض الفروع"
+
+msgid "Control how branch results load on the public-facing locator."
+msgstr "تحكّم في طريقة تحميل نتائج الفروع في واجهة دليل الفروع."
+
+msgid "Branch Display Mode"
+msgstr "طريقة عرض الفروع"
+
+msgid "Pagination"
+msgstr "تقسيم الصفحات"
+
+msgid "Show navigation controls between result pages."
+msgstr "إظهار أدوات التنقل بين صفحات النتائج."
+
+msgid "Infinite Scroll"
+msgstr "التمرير اللانهائي"
+
+msgid "Load more branches as visitors scroll down."
+msgstr "تحميل المزيد من الفروع أثناء تمرير الزائر إلى أسفل الصفحة."
+
+msgid "Save Changes"
+msgstr "حفظ التغييرات"
+
+msgid "Changes apply to the branch locator display and newly created groups."
+msgstr "تُطبّق التغييرات على عرض الفروع والمجموعات الجديدة."
+
+msgid "Download Import Template"
+msgstr "تنزيل قالب الاستيراد"
+
+msgid "Accepted formats: .xlsx, .csv (legacy .xls requires PhpSpreadsheet)"
+msgstr "التنسيقات المقبولة: ‎.xlsx و‎.csv (تتطلب ملفات ‎.xls القديمة مكتبة PhpSpreadsheet)"
+
+msgid "File Requirements"
+msgstr "متطلبات الملف"
+
+msgid "Supported Formats"
+msgstr "التنسيقات المدعومة"
+
+msgid "Excel (.xlsx) or CSV (.csv)."
+msgstr "Excel (.xlsx) أو CSV (.csv)."
+
+msgid "Legacy .xls files require PhpSpreadsheet."
+msgstr "تتطلب ملفات ‎.xls القديمة مكتبة PhpSpreadsheet."
+
+msgid "Supported Columns"
+msgstr "الأعمدة المدعومة"
+
+msgid "Name, City, Address, Phone, Lat, Lng, Group, and Location (lat,lng)."
+msgstr "الاسم، المدينة، العنوان، الهاتف، خط العرض، خط الطول، المجموعة، وحقل الموقع (خط العرض، خط الطول)."
+
+msgid "Tip"
+msgstr "نصيحة"
+
+msgid "Download the import template for column guidance before preparing your file."
+msgstr "نزّل قالب الاستيراد لمعرفة الأعمدة المطلوبة قبل تجهيز ملفك."
+
+msgid "Search branches…"
+msgstr "ابحث عن الفروع…"
+
+msgid "Select all matching results"
+msgstr "تحديد جميع النتائج المطابقة"
+
+msgid "Select all on this page"
+msgstr "تحديد الكل في هذه الصفحة"
+
+msgid "Secondary Phone"
+msgstr "رقم الهاتف الإضافي"
+
+msgid "Color"
+msgstr "اللون"
+
+msgid "Select Color"
+msgstr "اختيار اللون"
+
+msgid "%d selected"
+msgstr "تم تحديد %d"
+
+msgid "branches"
+msgstr "الفروع"
+
+msgid "groups"
+msgstr "المجموعات"
+
+msgid "Add Branch"
+msgstr "إضافة فرع"
+
+msgid "Edit Branch"
+msgstr "تعديل الفرع"
+
+msgid "Edit Group"
+msgstr "تعديل المجموعة"
+
+msgid "Branch Name"
+msgstr "اسم الفرع"
+
+msgid "Group Name"
+msgstr "اسم المجموعة"
+
+msgid "City"
+msgstr "المدينة"
+
+msgid "Phone"
+msgstr "رقم الهاتف"
+
+msgid "Address"
+msgstr "العنوان"
+
+msgid "Latitude"
+msgstr "خط العرض"
+
+msgid "Longitude"
+msgstr "خط الطول"
+
+msgid "Group"
+msgstr "المجموعة"
+
+msgid "No Group"
+msgstr "بدون مجموعة"
+
+msgid "Search branches..."
+msgstr "ابحث عن الفروع..."
+
+msgid "Total branches"
+msgstr "إجمالي الفروع"
+
+msgid "Total groups"
+msgstr "إجمالي المجموعات"
+
+msgid "Current results"
+msgstr "النتائج الحالية"
+
+msgid "Shown on this page"
+msgstr "المعروض في هذه الصفحة"
+
+msgid "Branch groups"
+msgstr "مجموعات الفروع"
+
+msgid "Manage branches"
+msgstr "إدارة الفروع"
+
+msgid "Organize your locations"
+msgstr "نظّم مواقعك"
+
+msgid "Reusable display codes"
+msgstr "رموز عرض قابلة لإعادة الاستخدام"
+
+msgid "One code per group"
+msgstr "رمز واحد لكل مجموعة"
+
+msgid "Configured branch groups"
+msgstr "مجموعات الفروع المُعدّة"
+
+msgid "Manage group names, colors and display codes."
+msgstr "إدارة أسماء المجموعات وألوانها ورموز العرض."
+
+msgid "Search, filter, edit details or copy a display code."
+msgstr "ابحث عن الفروع وصفِّها وعدّل بياناتها أو انسخ رمز العرض."
+
+msgid "Button Colors"
+msgstr "ألوان الأزرار"
+
+msgid "Set a color for each button. Leave a color empty to keep the automatic theme-matched look. Shortcode attributes still override these values."
+msgstr "حدّد لوناً لكل زر. اترك اللون فارغاً ليبقى المظهر المتوافق مع الثيم تلقائياً. تبقى خصائص الشورت كود أعلى أولوية من هذه القيم."
+
+msgid "Directions / View on map"
+msgstr "الاتجاهات / عرض على الخريطة"
+
+msgid "Main action button. Empty follows your theme accent color."
+msgstr "زر الإجراء الرئيسي. إن تُرك فارغاً يتبع لون الثيم."
+
+msgid "Call button"
+msgstr "زر الاتصال"
+
+msgid "Phone call button. Empty uses the plugin green."
+msgstr "زر الاتصال الهاتفي. إن تُرك فارغاً يُستخدم الأخضر الافتراضي."
+
+msgid "Details button"
+msgstr "زر التفاصيل"
+
+msgid "Outlined button and icon on cards and tables. Empty follows your theme accent color."
+msgstr "الزر المحدَّد بإطار وأيقونة التفاصيل في البطاقات والجداول. إن تُرك فارغاً يتبع لون الثيم."
+
+msgid "Website button"
+msgstr "زر الموقع الإلكتروني"
+
+msgid "Visit website button. Empty uses the plugin copper tone."
+msgstr "زر زيارة الموقع. إن تُرك فارغاً يُستخدم اللون النحاسي الافتراضي."
+
+msgid "Theme"
+msgstr "الثيم"
+
+msgid "Live preview"
+msgstr "معاينة مباشرة"
+
+msgid "Sample Branch"
+msgstr "فرع تجريبي"
+
+msgid "Sample address"
+msgstr "عنوان تجريبي"
+
+msgid "Call"
+msgstr "اتصال"
+
+msgid "Directions"
+msgstr "الاتجاهات"
+
+msgid "Details"
+msgstr "التفاصيل"
+
+msgid "Display Container"
+msgstr "حاوية العرض"
+
+msgid "Choose how wide the locator is on your pages."
+msgstr "اختر عرض الحاوية التي يظهر فيها دليل الفروع في صفحاتك."
+
+msgid "Maximum width (px)"
+msgstr "أقصى عرض (بكسل)"
+
+msgid "Width presets"
+msgstr "عروض جاهزة"
+
+msgid "Full width"
+msgstr "عرض كامل"
+
+msgid "0 means the locator fills the full width of its content area. Per shortcode you can use width=\"1200\" or width=\"90%\"."
+msgstr "القيمة 0 تعني ملء عرض منطقة المحتوى بالكامل. ويمكنك في كل شورت كود استخدام width=\"1200\" أو width=\"90%\"."
+
+msgid "Alignment"
+msgstr "المحاذاة"
+
+msgid "Centered"
+msgstr "توسيط"
+
+msgid "Start (left in LTR, right in RTL)"
+msgstr "البداية (يسار في LTR ويمين في RTL)"
+
+msgid "Theme Integration"
+msgstr "التكامل مع الثيم"
+
+msgid "Let the locator inherit your active theme style."
+msgstr "اجعل دليل الفروع يرث نمط الثيم المفعّل."
+
+msgid "Match theme colors and style"
+msgstr "مطابقة ألوان الثيم ونمطه"
+
+msgid "Uses the theme accent color, button text color, corner radius, font family and font size. Turn off to use the plugin default palette."
+msgstr "يستخدم لون التمييز في الثيم ولون نص الأزرار واستدارة الزوايا ونوع الخط وحجمه. أوقفه لاستخدام الألوان الافتراضية للإضافة."
+
+msgid "Control colors, container width, theme integration and how branch results are displayed."
+msgstr "تحكم في الألوان وعرض الحاوية والتكامل مع الثيم وطريقة عرض نتائج الفروع."
+
+
+msgid "Kashida"
+msgstr "كشيدة"
+
+msgid "Access your installed Kashida plugins from the menu."
+msgstr "الوصول إلى إضافات كشيدة المثبتة من القائمة."
+
+msgid "Branch Locator"
+msgstr "محدد الفروع"
+
+msgid "Saving…"
+msgstr "جارٍ الحفظ…"
+
+msgid "Deleting…"
+msgstr "جارٍ الحذف…"
+
+msgid "Selecting…"
+msgstr "جارٍ التحديد…"
+
+msgid "All matching results selected."
+msgstr "تم تحديد جميع النتائج المطابقة."
+
+msgid "Sample City"
+msgstr "مدينة تجريبية"
+
+msgid "Selected locations"
+msgstr "المواقع المحددة"
+
+msgid "Sort by"
+msgstr "ترتيب حسب"
+
+msgid "12 results"
+msgstr "12 نتيجة"
+
+msgid "Only .xlsx, .xls, and .csv files are accepted."
+msgstr "لا تُقبل إلا ملفات ‎.xlsx و‎.xls و‎.csv."
+
+msgid "Selected: %s"
+msgstr "المحدد: %s"
+
+msgid "%d branches inserted"
+msgstr "تمت إضافة %d فرع"
+
+msgid "%d branches updated"
+msgstr "تم تحديث %d فرع"
+
+msgid "%d rows skipped"
+msgstr "تم تخطي %d صف"
+
+msgid "rows total"
+msgstr "إجمالي الصفوف"
+
+msgid "showing first"
+msgstr "عرض أول"
+
+msgid "Warning"
+msgstr "تحذير"
+
+msgid "Warnings:"
+msgstr "التحذيرات:"
+
+msgid "Kashida Branch Locator stores branch, address, phone, coordinate, and group information entered by site administrators in the WordPress database. The plugin does not send this data to Kashida servers. When map layouts are used, visitors' browsers request map tiles from OpenStreetMap. When a visitor chooses Directions, the browser opens Google Maps. Site owners should review the privacy policies of those services for their own sites."
+msgstr "تخزن إضافة كشيدة لمحدد الفروع بيانات الفروع والعناوين والهواتف والإحداثيات والمجموعات التي يدخلها مديرو الموقع في قاعدة بيانات ووردبريس. ولا ترسل الإضافة هذه البيانات إلى خوادم كشيدة. عند استخدام تخطيطات الخريطة، تطلب متصفحات الزوار مربعات الخريطة من OpenStreetMap. وعندما يختار الزائر «الاتجاهات»، يفتح المتصفح خرائط Google. ينبغي لأصحاب المواقع مراجعة سياسات الخصوصية لهذه الخدمات بما يناسب مواقعهم."
+
+msgid "Please select at least one branch."
+msgstr "يرجى تحديد فرع واحد على الأقل."
+
+msgid "%d branch deleted."
+msgid_plural "%d branches deleted."
+msgstr[0] "تم حذف %d فرع."
+msgstr[1] "تم حذف فرع واحد."
+msgstr[2] "تم حذف فرعين."
+msgstr[3] "تم حذف %d فروع."
+msgstr[4] "تم حذف %d فرعًا."
+msgstr[5] "تم حذف %d فرع."
+
+msgid "Please select at least one group."
+msgstr "يرجى تحديد مجموعة واحدة على الأقل."
+
+msgid "%d group deleted."
+msgid_plural "%d groups deleted."
+msgstr[0] "تم حذف %d مجموعة."
+msgstr[1] "تم حذف مجموعة واحدة."
+msgstr[2] "تم حذف مجموعتين."
+msgstr[3] "تم حذف %d مجموعات."
+msgstr[4] "تم حذف %d مجموعة."
+msgstr[5] "تم حذف %d مجموعة."
+
+msgid "The group could not be updated. Please verify that it still exists and try again."
+msgstr "تعذر تحديث المجموعة. يرجى التحقق من أنها ما زالت موجودة ثم المحاولة مرة أخرى."
+
+msgid "The group could not be created. Please try again."
+msgstr "تعذر إنشاء المجموعة. يرجى المحاولة مرة أخرى."
+
+msgid "Filter by city"
+msgstr "تصفية حسب المدينة"
+
+msgid "Filter by group"
+msgstr "تصفية حسب المجموعة"
+
+msgid "Clear"
+msgstr "مسح"
+
+msgid "%s branch"
+msgid_plural "%s branches"
+msgstr[0] "%s فرع"
+msgstr[1] "فرع واحد"
+msgstr[2] "فرعان"
+msgstr[3] "%s فروع"
+msgstr[4] "%s فرعًا"
+msgstr[5] "%s فرع"
+
+msgid "Select"
+msgstr "تحديد"
+
+msgid "Slug Code"
+msgstr "رمز المعرّف"
+
+msgid "Shortcode"
+msgstr "الرمز القصير"
+
+msgid "Select %s"
+msgstr "تحديد %s"
+
+msgid "— No Group —"
+msgstr "— بدون مجموعة —"
+
+msgid "Branch locator preview"
+msgstr "معاينة محدد الفروع"
+
+msgid "Copy this shortcode and paste it into any WordPress page, post, or widget."
+msgstr "انسخ هذا الرمز القصير والصقه في أي صفحة أو مقالة أو ودجت في ووردبريس."
+
+msgid "by"
+msgstr "بواسطة"
+
+msgid "Slug"
+msgstr "المعرّف"
+
+msgid "Color HEX value"
+msgstr "قيمة اللون HEX"
+
+msgid "Manage branches, groups, maps, and responsive location directories."
+msgstr "إدارة الفروع والمجموعات والخرائط وأدلة المواقع المتجاوبة."
+
+msgid "More from Kashida"
+msgstr "المزيد من كشيدة"
+
+msgid "Explore our plugins"
+msgstr "استكشف إضافاتنا"
+
+msgid "Choose import file"
+msgstr "اختيار ملف الاستيراد"
+
+msgid "No branch records were found below the header row. Add at least one branch and upload the file again."
+msgstr "لم يتم العثور على سجلات فروع أسفل صف العناوين. أضف فرعًا واحدًا على الأقل ثم ارفع الملف مرة أخرى."
+
+msgid "Import stopped because the plugin database tables are missing. Deactivate and reactivate Kashida Branch Locator, then try again. If the issue continues, contact support before deleting any data."
+msgstr "توقف الاستيراد لأن جداول قاعدة بيانات الإضافة مفقودة. عطّل إضافة كشيدة لمحدد الفروع ثم فعّلها مرة أخرى، ثم حاول من جديد. إذا استمرت المشكلة، فتواصل مع الدعم قبل حذف أي بيانات."
+
+msgid "The uploaded file could not be processed."
+msgstr "تعذرت معالجة الملف المرفوع."
+
+msgid "The file is too large. Maximum size is 10 MB."
+msgstr "الملف كبير جدًا. الحد الأقصى للحجم 10 ميغابايت."
+
+msgid "The uploaded file type could not be verified. Please use CSV or XLSX."
+msgstr "تعذر التحقق من نوع الملف المرفوع. يرجى استخدام CSV أو XLSX."
+
+msgid "Legacy XLS files require PhpSpreadsheet on the server. Please use CSV or XLSX."
+msgstr "تتطلب ملفات XLS القديمة وجود PhpSpreadsheet على الخادم. يرجى استخدام CSV أو XLSX."
+
+msgid "The file does not contain a valid header row. Use the Kashida Branch Locator import template."
+msgstr "لا يحتوي الملف على صف عناوين صالح. استخدم قالب الاستيراد الخاص بإضافة كشيدة لمحدد الفروع."
+
+msgid "The required Name column was not found. Keep the template headers, including Name, or use the supported Arabic name header."
+msgstr "لم يتم العثور على عمود Name المطلوب. أبقِ عناوين القالب كما هي، بما فيها Name، أو استخدم عنوان الاسم العربي المدعوم."
+
+msgid "Row %1$d: Could not create or find group \"%2$s\". %3$s"
+msgstr "الصف %1$d: تعذر إنشاء المجموعة \"%2$s\" أو العثور عليها. %3$s"
+
+msgid "Please check the database tables and permissions."
+msgstr "يرجى التحقق من جداول قاعدة البيانات والصلاحيات."
+
+msgid "Row %1$d: Could not update branch \"%2$s\". %3$s"
+msgstr "الصف %1$d: تعذر تحديث الفرع \"%2$s\". %3$s"
+
+msgid "The database update did not complete."
+msgstr "لم يكتمل تحديث قاعدة البيانات."
+
+msgid "Row %1$d: Could not save branch \"%2$s\". %3$s"
+msgstr "الصف %1$d: تعذر حفظ الفرع \"%2$s\". %3$s"
+
+msgid "The database did not insert the record."
+msgstr "لم تُدرج قاعدة البيانات السجل."
+
+msgid "Row %d: Name is required."
+msgstr "الصف %d: الاسم مطلوب."
+
+msgid "Row %d: Coordinates are out of range. This branch will not appear on the map until valid coordinates are provided."
+msgstr "الصف %d: الإحداثيات خارج النطاق المسموح. لن يظهر هذا الفرع على الخريطة حتى تُدخل إحداثيات صحيحة."
+
+msgid "Row %d: Latitude and longitude must be numeric. This branch will not appear on the map until valid coordinates are provided."
+msgstr "الصف %d: يجب أن يكون خطا العرض والطول أرقامًا. لن يظهر هذا الفرع على الخريطة حتى تُدخل إحداثيات صحيحة."
+
+msgid "Row %1$d: Invalid Location format \"%2$s\". Use latitude,longitude or separate Lat and Lng columns."
+msgstr "الصف %1$d: صيغة الموقع \"%2$s\" غير صالحة. استخدم الصيغة latitude,longitude أو عمودين منفصلين Lat وLng."
+
+msgid "Legacy XLS requires PhpSpreadsheet. Please use XLSX or CSV."
+msgstr "تتطلب ملفات XLS القديمة PhpSpreadsheet. يرجى استخدام XLSX أو CSV."
+
+msgid "Unsupported file type."
+msgstr "نوع الملف غير مدعوم."
+
+msgid "WordPress could not initialize its filesystem API to read the uploaded file."
+msgstr "تعذر على ووردبريس تهيئة واجهة نظام الملفات لقراءة الملف المرفوع."
+
+msgid "The uploaded file could not be found by the WordPress filesystem API."
+msgstr "تعذر على واجهة نظام الملفات في ووردبريس العثور على الملف المرفوع."
+
+msgid "WordPress could not read the uploaded file."
+msgstr "تعذر على ووردبريس قراءة الملف المرفوع."
+
+msgid "The CSV file must contain column headers in the first row."
+msgstr "يجب أن يحتوي ملف CSV على عناوين الأعمدة في الصف الأول."
+
+msgid "The first worksheet must contain column headers in the first row."
+msgstr "يجب أن تحتوي ورقة العمل الأولى على عناوين الأعمدة في الصف الأول."
+
+msgid "This server is missing the PHP ZIP or DOM extension required to read XLSX files. Enable these extensions or import a CSV file instead."
+msgstr "هذا الخادم يفتقد امتداد PHP ZIP أو DOM اللازم لقراءة ملفات XLSX. فعّل هذين الامتدادين أو استورد ملف CSV بدلًا من ذلك."
+
+msgid "Cannot open XLSX file."
+msgstr "تعذر فتح ملف XLSX."
+
+msgid "Cannot read shared strings."
+msgstr "تعذرت قراءة النصوص المشتركة."
+
+msgid "Cannot read sheet data."
+msgstr "تعذرت قراءة بيانات الورقة."
+
+msgid "Cannot parse worksheet data."
+msgstr "تعذر تحليل بيانات ورقة العمل."
+
+msgid "You can click City or Group to sort the results."
+msgstr "يمكنك النقر على المدينة أو المجموعة لترتيب النتائج."
+
+msgid "Zoom in"
+msgstr "تكبير"
+
+msgid "Zoom out"
+msgstr "تصغير"
+
+msgid "Page"
+msgstr "الصفحة"
+
+msgid "Go to page"
+msgstr "الانتقال إلى الصفحة"
+
+msgid "View on map"
+msgstr "عرض على الخريطة"
+
+msgid "My location"
+msgstr "موقعي"
+
+msgid "Use two fingers to move the map"
+msgstr "استخدم إصبعين لتحريك الخريطة"
+
+msgid "Text size (px)"
+msgstr "حجم النص (بكسل)"
+
+msgid "Branch name size (px)"
+msgstr "حجم اسم الفرع (بكسل)"
+
+msgid "0 follows your theme. Per shortcode you can use font_size=\"16\" and title_size=\"20\"."
+msgstr "القيمة 0 تتبع القالب. ويمكنك في كل رمز قصير استخدام font_size=\"16\" و title_size=\"20\"."
+
+msgid "Clear selection"
+msgstr "مسح الاختيار"
